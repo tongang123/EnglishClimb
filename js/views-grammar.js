@@ -29,7 +29,7 @@
       '<div class="page-head">' +
         '<div class="eyebrow">The rules, made simple · A0 → C2</div>' +
         '<h1>Grammar</h1>' +
-        '<p>Each topic explains one rule in plain English, shows you examples you can listen to, and ends with quick questions to check your understanding.</p>' +
+        '<p>Each topic explains one rule in plain English with a form table, a deeper explanation, common mistakes, examples you can listen to, and 10 practice questions to check your understanding.</p>' +
       '</div>' +
       A.levelBar() +
       '<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px">' +
@@ -47,7 +47,7 @@
           return '<a class="topic-card" href="#/grammar/' + g.id + '">' +
             '<div class="topic-ico" style="background:' + g.color + '">' + g.icon + '</div>' +
             '<div style="flex:1;min-width:0">' +
-              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="tag">Topic ' + (all.indexOf(g) + 1) + '</span><span class="tag tag-yellow">' + esc(g.level) + '</span>' + (g.tag === "Very important" ? '<span class="tag tag-orange">⭐ ' + esc(g.tag) + '</span>' : "") + '</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="tag">Topic ' + (all.indexOf(g) + 1) + '</span><span class="tag tag-yellow">' + esc(g.level) + '</span>' + (g.tag === "Very important" ? '<span class="tag tag-orange">⭐ ' + esc(g.tag) + '</span>' : "") + '<span class="tag tag-green">' + ((g.exercises || []).length) + ' exercises</span></div>' +
               '<h3>' + esc(g.title) + '</h3>' +
               '<p>' + esc(g.summary) + '</p>' +
               '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badge + '<span style="margin-left:auto;font-size:13px;font-weight:700;color:var(--primary)">Open →</span></div>' +
@@ -114,7 +114,42 @@
 
     var scorePill = answeredCount
       ? '<span class="progress-pill">Score: ' + correctCount + ' / ' + exs.length + '</span>'
-      : '<span class="progress-pill">' + exs.length + ' quick questions</span>';
+      : '<span class="progress-pill">' + exs.length + ' practice questions</span>';
+
+    var tableHtml = "";
+    if (g.table && g.table.length) {
+      tableHtml = '<div class="block"><h2>📋 Form &amp; structure</h2>' +
+        '<p class="muted" style="margin-top:0;font-size:14.5px">Use this table as a quick map: how to build each form, and an example to listen to.</p>' +
+        '<div class="g-table-wrap"><table class="g-table"><thead><tr><th>Form</th><th>How to build it</th><th>Example</th></tr></thead><tbody>' +
+        g.table.map(function (row) {
+          return '<tr><td>' + esc(row.form) + '</td><td>' + esc(row.rule) + '</td><td>' + esc(row.example) + '</td></tr>';
+        }).join("") +
+        '</tbody></table></div></div>';
+    }
+
+    var detailHtml = "";
+    if (g.detail) {
+      detailHtml = '<div class="block detail-block"><h2>🔍 Go deeper</h2>' + g.detail + '</div>';
+    }
+
+    var mistakesHtml = "";
+    if (g.mistakes && g.mistakes.length) {
+      mistakesHtml = '<div class="block"><h2>⚠️ Common mistakes — and how to fix them</h2>' +
+        '<div class="mistake-list">' +
+        g.mistakes.map(function (m) {
+          return '<div class="mistake">' +
+            '<div class="m-line"><span class="lbl lbl-x">✗ Wrong</span><span class="bad">' + esc(m.wrong) + '</span></div>' +
+            '<div class="m-line"><span class="lbl lbl-v">✓ Right</span><span class="good">' + esc(m.right) + '</span></div>' +
+            (m.why ? '<small>' + esc(m.why) + '</small>' : "") +
+          '</div>';
+        }).join("") +
+        '</div></div>';
+    }
+
+    var jumpHtml = (g.table || g.detail || (g.mistakes && g.mistakes.length))
+      ? '<div class="lesson-actions" style="margin-top:4px;margin-bottom:18px"><button class="btn btn-sm btn-ghost" id="jumpPractice" type="button">✍️ Jump to the ' + exs.length + ' practice questions</button>' +
+        '<span class="muted" style="font-size:13px">Read the rule → study the table → go deeper → avoid the mistakes → practise.</span></div>'
+      : "";
 
     var resultHtml = "";
     if (allDone) {
@@ -144,10 +179,14 @@
         '<p class="lesson-intro">' + esc(g.summary) + '</p>' +
 
         '<div class="block"><h2>📘 The rule</h2>' + g.rules + '</div>' +
+        tableHtml +
+        detailHtml +
         '<div class="block"><h2>🗨️ Examples — listen and repeat</h2>' + A.renderExamples(g.examples, "example") + '</div>' +
-        '<div class="block" style="background:transparent;border:none;box-shadow:none;padding:0;margin-top:24px">' +
+        mistakesHtml +
+        jumpHtml +
+        '<div class="block" id="practice" style="background:transparent;border:none;box-shadow:none;padding:0;margin-top:24px">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">' +
-            '<h2 style="margin:0;font-size:21px">✍️ Practice</h2>' + scorePill +
+            '<h2 style="margin:0;font-size:21px">✍️ Practice — ' + exs.length + ' questions</h2>' + scorePill +
           '</div>' +
           exHtml +
           resultHtml +
@@ -168,6 +207,11 @@
     if (retry) retry.addEventListener("click", function () {
       delete attempts[g.id];
       renderTopic(el, g.id);
+    });
+    var jump = document.getElementById("jumpPractice");
+    if (jump) jump.addEventListener("click", function () {
+      var p = document.getElementById("practice");
+      if (p && p.scrollIntoView) p.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 })();

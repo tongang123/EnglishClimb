@@ -56,7 +56,7 @@
     window.speechSynthesis.getVoices();
   }
 
-  function speak(text, btn) {
+  function speak(text, btn, rate) {
     if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) {
       toast("Sorry, your browser cannot read aloud. Try Chrome or Edge.");
       return;
@@ -65,7 +65,7 @@
     synth.cancel();
     var u = new SpeechSynthesisUtterance(String(text).replace(/[—–]/g, ", "));
     u.lang = "en-US";
-    u.rate = 0.88;
+    u.rate = (rate && rate > 0) ? rate : 0.88;
     u.pitch = 1;
     var v = pickVoice();
     if (v) u.voice = v;
@@ -261,7 +261,8 @@
     var sp = e.target.closest ? e.target.closest("[data-speak]") : null;
     if (sp) {
       e.preventDefault();
-      speak(sp.getAttribute("data-speak"), sp);
+      var rate = parseFloat(sp.getAttribute("data-speak-rate"));
+      speak(sp.getAttribute("data-speak"), sp, rate || undefined);
       return;
     }
     var chip = e.target.closest ? e.target.closest("[data-level-chip]") : null;

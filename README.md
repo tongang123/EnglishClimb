@@ -4,16 +4,16 @@ A free, friendly website for learning English **from zero all the way to C2**: u
 
 ## Curriculum at a glance (CEFR A0 → C2)
 
-| Level | Name | Lessons | Vocabulary | Grammar | Book |
-|---|---|---|---|---|---|
-| **A0** | Starter | 3 | 3 topics · 32 words | 1 topic | 2 chapters |
-| **A1** | Beginner | 7 | 5 topics · 58 words | 7 topics | 4 chapters |
-| **A2** | Elementary | 3 | 2 topics · 20 words | 3 topics | 2 chapters |
-| **B1** | Intermediate | 3 | 2 topics · 20 words | 3 topics | 2 chapters |
-| **B2** | Upper-Intermediate | 3 | 2 topics · 20 words | 3 topics | 2 chapters |
-| **C1** | Advanced | 3 | 2 topics · 20 words | 3 topics | 2 chapters |
-| **C2** | Proficient | 3 | 2 topics · 20 words | 3 topics | 2 chapters |
-| **Total** | | **25** | **18 topics · 190 words** | **23 topics · 127 exercises** | **16 chapters** |
+| Level | Name | Lessons | Vocabulary | Grammar | Phonics | Picture Reading | Book |
+|---|---|---|---|---|---|---|---|
+| **A0** | Starter | 3 | 3 topics · 32 words | 2 topics | 2 groups · 31 cards | 7 paragraphs | 2 chapters |
+| **A1** | Beginner | 7 | 5 topics · 58 words | 10 topics | 3 groups · 32 cards | 7 paragraphs | 4 chapters |
+| **A2** | Elementary | 3 | 2 topics · 20 words | 5 topics | 2 groups · 18 cards | 7 paragraphs | 2 chapters |
+| **B1** | Intermediate | 3 | 2 topics · 20 words | 5 topics | 1 group · 14 cards | 7 paragraphs | 2 chapters |
+| **B2** | Upper-Intermediate | 3 | 2 topics · 20 words | 5 topics | — | 7 paragraphs | 2 chapters |
+| **C1** | Advanced | 3 | 2 topics · 20 words | 4 topics | — | 7 paragraphs | 2 chapters |
+| **C2** | Proficient | 3 | 2 topics · 20 words | 4 topics | — | 7 paragraphs | 2 chapters |
+| **Total** | | **25** | **18 topics · 190 words** | **35 topics · 350 exercises** | **8 groups · 95 cards** | **49 paragraphs · 196 key words** | **16 chapters** |
 
 ## How to open it
 
@@ -27,13 +27,15 @@ Everything runs in the browser. For the 🔊 pronunciation buttons, use **Chrome
 |---|---|
 | 🏠 **Home** | Seven CEFR level cards (A0 Starter → C2 Proficient) with per-level progress, your learning path, progress dashboard and study tips. |
 | 🌱 **Lessons** | 25 lessons across A0 → C2, filterable by level. A0–A1 covers the alphabet, greetings, numbers, *to be*, questions, family, present simple, food & shopping and first conversations. A2 adds past simple, future forms and comparisons. B1 adds present perfect, past continuous & *used to*, and modals. B2 adds the passive, second conditional & *I wish*, and reported speech. C1 adds third & mixed conditionals, inversion, and nominalisation/hedging/academic style. C2 adds precision & connotation, rhetoric & persuasion, and editing/culture/keeping growing. |
+| 🔊 **Phonics** | 8 sound groups and 95 sound cards across A0 → B1: the 26 letter sounds, short vowels, magic-e long vowels, consonant digraphs, blends, vowel teams, r-controlled vowels, silent letters, soft c/g, -tion/-sion/-ture, the sounds of -ough and the schwa. Every card has IPA, a slow “hear the sound” button and tappable example words. |
 | 🗂️ **Vocabulary** | 190 words in 18 topics across A0 → C2 (basics, numbers, colours, family, food, verbs, time, describing, travel, health, work, feelings, environment, technology, academic words, idioms, nuance & precision, rhetoric). Picture flashcards with meaning, example and pronunciation; 10-question quiz per topic. |
-| 🧩 **Grammar** | 23 topics from *to be* to the subjunctive, filterable by level. Each has a plain-English rule, listen-and-repeat examples and 5–6 practice questions with explanations. Pass = 60% or more. |
+| 🧩 **Grammar** | 35 topics from *to be* to the subjunctive, the causative and advanced passives, filterable by level. Each topic has a plain-English rule, a form & structure table, a “Go deeper” explanation, listen-and-repeat examples, common mistakes with corrections, and **10 practice questions** with explanations. Pass = 60% or more. |
+| 🖼️ **Picture Reading** | 49 short paragraphs (7 per level, A0 → C2), each with its own local SVG picture card, whole-paragraph audio (normal and slow), and key words with a picture, a simple meaning and a sound button. Great for understanding new words easily. |
 | 📖 **Book** | 16 stories, dialogues and articles from A0 to C2. Click the yellow words to hear them, listen to the whole text, check the word list, answer the comprehension questions and mark the chapter as read. |
 
 ## Features
 
-- 🎚️ **CEFR level filter** — choose *All levels* or a single level (A0, A1, A2, B1, B2, C1, C2). Lessons, Vocabulary, Grammar and the Book all filter to that level, and clicking a level card on the Home page jumps straight into it.
+- 🎚️ **CEFR level filter** — choose *All levels* or a single level (A0, A1, A2, B1, B2, C1, C2). Lessons, Phonics, Vocabulary, Grammar, Picture Reading and the Book all filter to that level, and clicking a level card on the Home page jumps straight into it.
 - 🔊 **Listen to every word and sentence** — click any speaker button (or a yellow word in the Book).
 - 💾 **Progress is saved automatically** in your browser (`localStorage`) — lessons, known words, grammar scores, quiz best scores, read chapters and your selected level.
 - 📊 **Progress bar** in the top bar: lessons 30% · vocabulary 25% · grammar 25% · book 20%. Each level card shows progress for that level.
@@ -71,13 +73,24 @@ english-academy/
 │   ├── data-grammar-b2.js     grammar topics g15–g17 (B2)
 │   ├── data-grammar-c1.js     grammar topics g18–g20 (C1)
 │   ├── data-grammar-c2.js     grammar topics g21–g23 (C2)
+│   ├── data-grammar-new-a.js  new grammar topics g24–g28 (A1–A2: present continuous, possessives, countable/uncountable, prepositions of time, first conditional)
+│   ├── data-grammar-new-b.js  new grammar topics g29–g32 (B1–B2: relative clauses, gerunds & infinitives, causatives, modals of deduction)
+│   ├── data-grammar-new-c.js  new grammar topics g33–g35 (C1–C2 + A0: cleft sentences, advanced passive, imperatives)
+│   ├── data-grammar-detail-a.js  extra tables, deep explanations, mistakes & exercises for g01–g08
+│   ├── data-grammar-detail-b.js  same for g09–g16
+│   ├── data-grammar-detail-c.js  same for g17–g23
 │   ├── data-book.js           book chapters c1–c6 (A0–A1)
 │   ├── data-book2.js          book chapters c7–c16 (A2–C2)
+│   ├── data-phonics.js        phonics sound groups and example words
+│   ├── data-reading.js        picture-reading paragraphs A0–C2 with key words
 │   ├── core.js                progress storage, speech, router, level helpers
 │   ├── views-home.js          home + lessons views
 │   ├── views-vocab.js         vocabulary categories, flashcards, quiz
-│   ├── views-grammar.js       grammar list + topic view
+│   ├── views-grammar.js       grammar list + topic view (tables, detail, mistakes, practice)
+│   ├── views-phonics.js       phonics groups + sound cards with audio
+│   ├── views-reading.js       picture-reading list + paragraph view
 │   └── views-book.js          book list + reader
+├── assets/reading/            49 SVG picture cards (one per reading paragraph)
 └── README.md
 ```
 
@@ -87,7 +100,9 @@ All the learning material is plain JavaScript data, so you can add to it without
 
 - **New vocabulary word:** add `{ en, say, meaning, emoji, ex }` to a topic's `words` array in `js/data-vocab.js` or `js/data-vocab2.js`. New topics take `id`, `name`, `icon`, `level`, `color`, `colorDark` and `words`.
 - **New lesson:** add an object to any `js/data-lessons-*.js` file with `id`, `title`, `level`, `icon`, `minutes`, `desc`, `intro` and `blocks` (`text`, `examples`, `phrases`, `letters`, `note`). New lesson files must load in `index.html` before `core.js` and use `window.LESSONS = (window.LESSONS || []).concat([...])`.
-- **New grammar topic:** add an object to any `js/data-grammar-*.js` file with `id`, `title`, `icon`, `level`, `tag`, `color`, `summary`, `rules` (HTML), `examples` and `exercises` (`q`, `hint`, `options`, `answer`, `why`).
+- **New grammar topic:** add an object to any `js/data-grammar-*.js` file with `id`, `title`, `icon`, `level`, `tag`, `color`, `summary`, `rules` (HTML), optional `table` (`{ form, rule, example }`), optional `detail` (HTML), optional `mistakes` (`{ wrong, right, why }`), `examples` and `exercises` (`q`, `hint`, `options`, `answer`, `why`).
+- **New phonics group:** add an object to `js/data-phonics.js` with `id`, `title`, `icon`, `level`, `desc`, `tip` and `items` (`{ main, ipa, say, words }`). `say` is read aloud by the browser voice; `words` become tappable audio chips.
+- **New picture-reading paragraph:** add an object to `js/data-reading.js` with `id`, `level`, `title`, `bg`, `art` (emoji list for the picture card), `text` and `words` (`{ emoji, en, meaning }`). Put its SVG (or image) at `assets/reading/<id>.svg` and set `image` accordingly.
 - **New book chapter:** add an object to `js/data-book.js` or `js/data-book2.js` with `id`, `title`, `icon`, `level`, `pages`, `summary`, `lines` (string or `{ who, text }`), `vocab` (`{ w, m }`) and `quiz` (`{ q, options, answer, why }`). Words in `vocab` are automatically highlighted yellow in the story if they appear in the text.
 
 After adding a word, lesson, topic or chapter, it appears in the site and progress totals update automatically (no IDs or numbering to change).

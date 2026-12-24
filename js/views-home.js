@@ -7,6 +7,9 @@
   V.home = function (el) {
     var lessons = window.LESSONS || [], vocab = window.VOCAB || [], grammar = window.GRAMMAR || [], book = window.BOOK || [];
     var levels = window.LEVELS || [];
+    var phonics = window.PHONICS || [], reading = window.READING || [];
+    var phonicCards = 0;
+    phonics.forEach(function (g) { phonicCards += (g.items || []).length; });
     var nextLesson = lessons.filter(function (l) { return !A.state.lessons[l.id]; })[0] || lessons[0];
     var nextWordCat = vocab.filter(function (c) {
       return c.level !== "all" && A.currentLevel() !== "all" && c.level !== A.currentLevel() ? false : c.words.some(function (w, i) { return !A.state.words[c.id + ":" + i]; });
@@ -22,14 +25,24 @@
         done: A.lessonsDone(), total: A.lessonsTotal(), color: "#5b5bd6", cta: "Open lessons"
       },
       {
+        route: "#/phonics", ico: "🔊", bg: "#ffe5e6", title: "Phonics",
+        desc: phonics.length + " sound groups and " + phonicCards + " sound cards: letters, short & long vowels, digraphs, blends, vowel teams and tricky spellings — all with audio.",
+        meta: phonics.length + " groups · " + phonicCards + " cards", cta: "Hear sounds"
+      },
+      {
         route: "#/vocab", ico: "🗂️", bg: "#dff7ec", title: "Vocabulary",
         desc: wordCount + " words in " + vocab.length + " topics with pictures, pronunciation and simple meanings — A0 to C2.",
         done: A.wordsKnown(), total: wordCount, color: "#16a36a", cta: "Learn words"
       },
       {
         route: "#/grammar", ico: "🧩", bg: "#fff0e8", title: "Grammar",
-        desc: grammar.length + " topics from “to be” to the subjunctive and inversion, each with quick exercises.",
+        desc: grammar.length + " topics from “to be” to the subjunctive — detailed rules, form tables, common mistakes and 10 exercises each.",
         done: A.grammarDone(), total: A.grammarTotal(), color: "#ff8a5b", cta: "Study grammar"
+      },
+      {
+        route: "#/reading", ico: "🖼️", bg: "#e8f4ff", title: "Picture Reading",
+        desc: reading.length + " short paragraphs from A0 to C2. Every paragraph has a picture card, key words with meanings and audio — read and understand easily.",
+        meta: reading.length + " picture paragraphs", cta: "Read now"
       },
       {
         route: "#/book", ico: "📖", bg: "#fff6d9", title: "Reading Book",
@@ -57,7 +70,7 @@
       '<section class="hero">' +
         '<div class="eyebrow" style="color:#d9d6ff">Free English course · CEFR A0 → C2</div>' +
         '<h1>Learn English from zero — and climb all the way to C2.</h1>' +
-        '<p>' + lessons.length + ' lessons, ' + wordCount + ' words, ' + grammar.length + ' grammar topics and ' + book.length + ' stories from A0 (Starter) to C2 (Proficient). Listen, repeat out loud and watch your progress grow — one small step at a time.</p>' +
+        '<p>' + lessons.length + ' lessons, ' + wordCount + ' words, ' + grammar.length + ' detailed grammar topics, ' + phonicCards + ' phonics sounds and ' + book.length + ' stories from A0 (Starter) to C2 (Proficient). Listen, repeat out loud and watch your progress grow — one small step at a time.</p>' +
         '<div class="hero-actions">' +
           (nextLesson ? '<a class="btn btn-lg" href="#/lessons/' + nextLesson.id + '">' + (A.lessonsDone() === 0 ? "Start: " : A.lessonsDone() === A.lessonsTotal() ? "Review: " : "Continue: ") + esc(nextLesson.title) + ' →</a>' : "") +
           '<a class="btn btn-ghost btn-lg" href="#/vocab">Review words</a>' +
@@ -76,15 +89,16 @@
       '<div class="level-grid">' + levelCards + '</div>' +
 
       '<div class="section-title"><h2>Your learning path</h2><span class="muted" style="font-size:13.5px">' + pct + '% complete</span></div>' +
-      '<div class="grid grid-4">' +
+      '<div class="grid grid-auto">' +
         paths.map(function (p) {
-          var pp = A.pct(p.done, p.total);
+          var hasProgress = typeof p.total === "number" && p.total > 0;
+          var pp = hasProgress ? A.pct(p.done, p.total) : 0;
           return '<a class="path-card" href="' + p.route + '">' +
             '<div class="path-ico" style="background:' + p.bg + '">' + p.ico + '</div>' +
             '<h3>' + p.title + '</h3>' +
             '<p>' + p.desc + '</p>' +
-            '<div class="mini-bar" style="color:' + p.color + '"><i style="width:' + pp + '%"></i></div>' +
-            '<div class="path-meta"><span>' + p.done + " of " + p.total + ' done</span><span style="margin-left:auto">' + p.cta + ' →</span></div>' +
+            (hasProgress ? '<div class="mini-bar" style="color:' + p.color + '"><i style="width:' + pp + '%"></i></div>' : "") +
+            '<div class="path-meta"><span>' + (hasProgress ? p.done + " of " + p.total + ' done' : esc(p.meta || "")) + '</span><span style="margin-left:auto">' + p.cta + ' →</span></div>' +
           '</a>';
         }).join("") +
       '</div>' +
