@@ -307,10 +307,11 @@
   }
 
   function renderExamples(items, cls) {
-    return '<div class="' + (cls || "phrase-list") + '">' + items.map(function (it) {
-      return '<div class="' + (cls === "example" ? "example" : "phrase") + '">' +
-        '<div class="' + (cls === "example" ? "ex-text" : "q") + '"><b' + (cls === "example" ? ' class="ex-en"' : "") + '>' + esc(it.en) + '</b>' +
-        (it.note ? '<span class="' + (cls === "example" ? "ex-note" : "") + '">' + esc(it.note) + '</span>' : "") +
+    var isExample = cls === "example";
+    return '<div class="' + (isExample ? "example-list" : "phrase-list") + '">' + items.map(function (it) {
+      return '<div class="' + (isExample ? "example" : "phrase") + '">' +
+        '<div class="' + (isExample ? "ex-text" : "q") + '"><b' + (isExample ? ' class="ex-en"' : "") + '>' + esc(it.en) + '</b>' +
+        (it.note ? '<span class="' + (isExample ? "ex-note" : "") + '">' + esc(it.note) + '</span>' : "") +
         '</div>' + speakBtn(it.en, "", it.en) + '</div>';
     }).join("") + '</div>';
   }
