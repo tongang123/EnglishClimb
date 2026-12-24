@@ -28,7 +28,7 @@ Everything runs in the browser. For the 🔊 pronunciation buttons, use **Chrome
 
 ## Hosting (Vercel / Render)
 
-The site is ready to deploy to **Vercel** and **Render** as a free static site. Config files are included (`vercel.json`, `render.yaml`). See **[DEPLOY.md](DEPLOY.md)** for step-by-step instructions (GitHub → Vercel dashboard or CLI; Render Blueprint or manual static site).
+The site is ready to deploy to **Vercel** and **Render** as a free static site. Config files are included (`vercel.json`, `render.yaml`). The source lives at **https://github.com/tongang123/EnglishClimb** (branch `main`) — importing that repo into Vercel or Render is all that is left. See **[DEPLOY.md](DEPLOY.md)** for the step-by-step instructions.
 
 ## Project structure
 

@@ -9,21 +9,14 @@ The project already contains the config files each platform needs:
 
 ---
 
-## Step 1 — Put the project on GitHub (needed for both platforms)
+## Step 1 — GitHub repository (already done ✅)
 
-The folder is already a local Git repository with one commit on the `main` branch. Create an **empty** repository on GitHub (no README, no .gitignore), for example `english-academy`, then run:
+The project is on GitHub: **https://github.com/tongang123/EnglishClimb** (branch `main`, remote `origin` already configured, first commit pushed).
+
+For future changes, just run:
 
 ```powershell
 cd C:\Users\ROG\english-academy
-git remote add origin https://github.com/YOUR-USERNAME/english-academy.git
-git push -u origin main
-```
-
-> Tip: If Git asks you to sign in, choose **Sign in with your browser** (Git Credential Manager). Create the empty GitHub repo at https://github.com/new.
-
-After this, every future change is just:
-
-```powershell
 git add -A
 git commit -m "describe your change"
 git push
@@ -38,8 +31,8 @@ Both platforms will redeploy automatically on every push.
 ### Option A — Dashboard (recommended, works with GitHub)
 
 1. Go to https://vercel.com/signup and sign up / log in **with GitHub**.
-2. Click **Add New… → Project**.
-3. Find your `english-academy` repo and click **Import**.
+2. Click **Add New… → Project** (or open https://vercel.com/new).
+3. Find your `EnglishClimb` repo and click **Import**.
 4. On the configuration screen, leave everything at the detected defaults:
    - **Framework Preset:** `Other` (detected automatically because `vercel.json` says `framework: null`)
    - **Root Directory:** `./`
@@ -92,7 +85,7 @@ Your live site will be at `https://english-academy.vercel.app` (Vercel shows the
 
 1. Go to https://dashboard.render.com/register and sign up / log in **with GitHub**.
 2. Click **New +** → **Blueprint**.
-3. Select your `english-academy` repository. Render reads `render.yaml` automatically.
+3. Select your `EnglishClimb` repository. Render reads `render.yaml` automatically.
 4. Review the service: **Name** `english-from-zero`, **Runtime** `Static Site`, **Publish Directory** `./`.
 5. Click **Apply / Deploy**. First deploy takes about a minute.
 6. Your site is live at `https://english-from-zero.onrender.com` (Render shows the exact URL; it may add a suffix if the name is already taken).
@@ -101,7 +94,7 @@ Your live site will be at `https://english-academy.vercel.app` (Vercel shows the
 
 Use this if you prefer not to use `render.yaml`, or if Blueprint says the service already exists:
 
-1. **New +** → **Static Site** → connect the `english-academy` repository.
+1. **New +** → **Static Site** → connect the `EnglishClimb` repository.
 2. Settings:
    - **Name:** `english-from-zero`
    - **Branch:** `main`
