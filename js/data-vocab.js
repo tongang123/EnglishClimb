@@ -131,3 +131,9 @@ window.VOCAB = [
     ]
   }
 ];
+
+/* CEFR levels for the first vocabulary batch (A0–A1) */
+(function () {
+  var lv = { basics: "A0", numbers: "A0", colours: "A0", family: "A0", food: "A1", verbs: "A1", time: "A1", describing: "A1" };
+  (window.VOCAB || []).forEach(function (c) { if (!c.level) c.level = lv[c.id] || "A1"; });
+})();

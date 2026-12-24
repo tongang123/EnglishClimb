@@ -19,37 +19,41 @@
 
   /* ================= LIST ================= */
   function renderList(el) {
-    var chapters = window.BOOK || [];
-    var done = A.bookDone(), total = chapters.length;
+    var all = window.BOOK || [];
+    var lv = A.currentLevel();
+    var chapters = A.bookFor(lv);
+    var done = chapters.filter(function (c) { return !!A.state.book[c.id]; }).length, total = chapters.length;
+    var levelName = lv === "all" ? "All levels" : lv + " · " + ((window.LEVELS || []).filter(function (L) { return L.id === lv; })[0] || {}).name;
 
     var html =
       '<section class="book-cover">' +
         '<div class="bc-ico">📖</div>' +
         '<div style="flex:1;min-width:220px">' +
           '<h1>The English from Zero Book</h1>' +
-          '<p>Six very short stories and dialogues, written with the words you learn in the lessons. Read them slowly, listen to them, and answer the questions at the end of each chapter.</p>' +
+          '<p>' + (window.BOOK || []).length + ' stories, dialogues and articles written with the words you learn in the lessons — from A0 (first sentences) to C2 (literary style). Read them slowly, listen to them, and answer the questions at the end of each chapter.</p>' +
         '</div>' +
       '</section>' +
+      A.levelBar() +
       '<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px">' +
-        '<div style="flex:1;min-width:200px"><div style="font-weight:700;margin-bottom:6px">' + done + ' of ' + total + ' chapters read</div>' +
+        '<div style="flex:1;min-width:200px"><div style="font-weight:700;margin-bottom:6px">' + done + ' of ' + total + ' chapters read <span class="muted" style="font-weight:400">· ' + esc(levelName) + '</span></div>' +
         '<div class="bar" style="max-width:none"><div class="bar-fill" style="width:' + A.pct(done, total) + '%"></div></div></div>' +
         '<span class="tag tag-yellow">💡 Tip: click the yellow words to hear them</span>' +
       '</div>' +
-      '<div class="chapter-list">' +
-        chapters.map(function (c, i) {
+      (chapters.length ? '<div class="chapter-list">' +
+        chapters.map(function (c) {
           var read = !!A.state.book[c.id];
           return '<a class="chapter-row" href="#/book/' + c.id + '">' +
             '<div class="ch-ico">' + c.icon + '</div>' +
             '<div style="min-width:0;flex:1">' +
-              '<h3>Chapter ' + (i + 1) + ': ' + esc(c.title) + '</h3>' +
+              '<h3>Chapter ' + (all.indexOf(c) + 1) + ': ' + esc(c.title) + '</h3>' +
               '<p>' + esc(c.summary) + '</p>' +
-              '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="tag tag-yellow">' + esc(c.level) + '</span><span class="tag tag-gray">~' + (c.pages === 2 ? "3" : "2") + ' min read</span></div>' +
+              '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="tag tag-yellow">' + esc(c.level) + '</span><span class="tag tag-gray">~' + ((c.pages || 1) + 1) + ' min read</span></div>' +
             '</div>' +
             '<span class="read-state tag ' + (read ? "tag-green" : "tag-gray") + '">' + (read ? "✓ Read" : "Read →") + '</span>' +
           '</a>';
         }).join("") +
-      '</div>' +
-      '<div class="tip-box"><strong>💡 How to read a chapter:</strong> First, press <em>“Read aloud”</em> and just listen. Second, read the story yourself and click any yellow word to hear it. Third, check “Words in this story”, then answer the three questions.</div>';
+      '</div>' : '<div class="card empty-state"><h2>No chapters at this level yet</h2><p class="muted">Choose another level above, or switch to “All levels”.</p></div>') +
+      '<div class="tip-box"><strong>💡 How to read a chapter:</strong> First, press <em>“Read the story aloud”</em> and just listen. Second, read the story yourself and click any yellow word to hear it. Third, check “Words in this story”, then answer the questions.</div>';
 
     el.innerHTML = html;
   }

@@ -133,7 +133,8 @@ You can use **both at the same time** — they are independent and each gives yo
 
 Open your live URL and test:
 
-- [ ] Home page loads with the purple hero and four learning-path cards.
+- [ ] Home page loads with the purple hero, seven CEFR level cards (A0 → C2) and four learning-path cards.
+- [ ] `#/lessons` shows all 25 lessons; tapping a level chip (e.g. **C2 Proficient**) filters Lessons, Vocabulary, Grammar and the Book to that level.
 - [ ] `#/lessons/l01` opens the alphabet lesson and 🔊 buttons speak (Chrome/Edge).
 - [ ] `#/vocab/basics` shows flashcards; marking a word known updates the top progress bar.
 - [ ] Refresh the page — your progress is still saved (`localStorage` is per browser and per domain, so Vercel and Render each keep their own progress).

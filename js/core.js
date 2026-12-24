@@ -3,7 +3,7 @@
   "use strict";
 
   var KEY = "english-from-zero-v1";
-  var DEFAULT_STATE = { lessons: {}, words: {}, grammar: {}, book: {}, quizBest: {} };
+  var DEFAULT_STATE = { lessons: {}, words: {}, grammar: {}, book: {}, quizBest: {}, level: "all" };
   var Views = {};
 
   function loadState() {
@@ -14,7 +14,8 @@
         words: raw.words || {},
         grammar: raw.grammar || {},
         book: raw.book || {},
-        quizBest: raw.quizBest || {}
+        quizBest: raw.quizBest || {},
+        level: raw.level || "all"
       };
     } catch (e) {
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -120,6 +121,60 @@
     return Math.round(p);
   }
 
+  /* ---------- CEFR level helpers ---------- */
+  function levelOf(item) { return (item && item.level) || "A1"; }
+  function currentLevel() { return state.level || "all"; }
+  function byLevel(list, id) {
+    return (list || []).filter(function (x) { return id === "all" || levelOf(x) === id; });
+  }
+  function lessonsFor(id) { return byLevel(window.LESSONS || [], id); }
+  function vocabFor(id) { return byLevel(window.VOCAB || [], id); }
+  function grammarFor(id) { return byLevel(window.GRAMMAR || [], id); }
+  function bookFor(id) { return byLevel(window.BOOK || [], id); }
+
+  function vocabCount(cats) {
+    var total = 0, known = 0;
+    (cats || []).forEach(function (c) {
+      c.words.forEach(function (w, i) { total++; if (state.words[c.id + ":" + i]) known++; });
+    });
+    return { known: known, total: total };
+  }
+  function passedTopics(list) {
+    return (list || []).filter(function (g) {
+      var s = state.grammar[g.id];
+      return s && s.total && s.correct / s.total >= 0.6;
+    });
+  }
+
+  /* Progress for one CEFR level (or "all"), weighted by what that level contains. */
+  function levelStats(id) {
+    var ls = lessonsFor(id), cs = vocabFor(id), gs = grammarFor(id), bs = bookFor(id);
+    var lDone = ls.filter(function (l) { return state.lessons[l.id]; }).length;
+    var wc = vocabCount(cs);
+    var gDone = passedTopics(gs).length;
+    var bDone = bs.filter(function (b) { return state.book[b.id]; }).length;
+    var wsum = 0, pts = 0;
+    if (ls.length) { wsum += 35; pts += (lDone / ls.length) * 35; }
+    if (wc.total) { wsum += 25; pts += (wc.known / wc.total) * 25; }
+    if (gs.length) { wsum += 20; pts += (gDone / gs.length) * 20; }
+    if (bs.length) { wsum += 20; pts += (bDone / bs.length) * 20; }
+    return {
+      level: id, pct: wsum ? Math.round((pts / wsum) * 100) : 0,
+      lDone: lDone, lTotal: ls.length, wKnown: wc.known, wTotal: wc.total,
+      gDone: gDone, gTotal: gs.length, bDone: bDone, bTotal: bs.length
+    };
+  }
+
+  function levelBar() {
+    var lv = currentLevel();
+    var html = '<button type="button" class="level-chip' + (lv === "all" ? " active" : "") + '" data-level-chip="all" aria-pressed="' + (lv === "all") + '">All levels</button>';
+    (window.LEVELS || []).forEach(function (L) {
+      var on = lv === L.id;
+      html += '<button type="button" class="level-chip' + (on ? " active" : "") + '" data-level-chip="' + L.id + '" aria-pressed="' + on + '"><b>' + L.id + '</b> ' + esc(L.name) + '</button>';
+    });
+    return '<div class="level-bar" role="group" aria-label="Choose CEFR level">' + html + '</div>';
+  }
+
   /* ---------- Chrome (sidebar, topbar, daily word) ---------- */
   function dailyWord() {
     var all = [];
@@ -207,6 +262,21 @@
     if (sp) {
       e.preventDefault();
       speak(sp.getAttribute("data-speak"), sp);
+      return;
+    }
+    var chip = e.target.closest ? e.target.closest("[data-level-chip]") : null;
+    if (chip) {
+      state.level = chip.getAttribute("data-level-chip");
+      save();
+      route();
+      return;
+    }
+    var setLv = e.target.closest ? e.target.closest("[data-set-level]") : null;
+    if (setLv) {
+      e.preventDefault();
+      state.level = setLv.getAttribute("data-set-level");
+      save();
+      go("#/lessons");
     }
   });
 
@@ -267,6 +337,17 @@
     bookTotal: bookTotal,
     bookDone: bookDone,
     pct: pct,
+    levelOf: levelOf,
+    currentLevel: currentLevel,
+    byLevel: byLevel,
+    lessonsFor: lessonsFor,
+    vocabFor: vocabFor,
+    grammarFor: grammarFor,
+    bookFor: bookFor,
+    vocabCount: vocabCount,
+    passedTopics: passedTopics,
+    levelStats: levelStats,
+    levelBar: levelBar,
     speakBtn: speakBtn,
     renderExamples: renderExamples,
     Views: Views

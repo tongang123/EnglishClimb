@@ -19,22 +19,26 @@
 
   /* ================= LIST ================= */
   function renderList(el) {
-    var topics = window.GRAMMAR || [];
-    var done = A.grammarDone(), total = topics.length;
+    var all = window.GRAMMAR || [];
+    var lv = A.currentLevel();
+    var topics = A.grammarFor(lv);
+    var passedCount = A.passedTopics(topics).length, total = topics.length;
+    var levelName = lv === "all" ? "All levels" : lv + " · " + ((window.LEVELS || []).filter(function (L) { return L.id === lv; })[0] || {}).name;
 
     var html =
       '<div class="page-head">' +
-        '<div class="eyebrow">The rules, made simple</div>' +
+        '<div class="eyebrow">The rules, made simple · A0 → C2</div>' +
         '<h1>Grammar</h1>' +
-        '<p>Each topic explains one rule in plain English, shows you examples you can listen to, and ends with five quick questions to check your understanding.</p>' +
+        '<p>Each topic explains one rule in plain English, shows you examples you can listen to, and ends with quick questions to check your understanding.</p>' +
       '</div>' +
+      A.levelBar() +
       '<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px">' +
-        '<div style="flex:1;min-width:200px"><div style="font-weight:700;margin-bottom:6px">' + done + ' of ' + total + ' topics passed</div>' +
-        '<div class="bar" style="max-width:none"><div class="bar-fill" style="width:' + A.pct(done, total) + '%"></div></div></div>' +
-        '<span class="tag tag-orange">Pass = 3 or more correct out of 5</span>' +
+        '<div style="flex:1;min-width:200px"><div style="font-weight:700;margin-bottom:6px">' + passedCount + ' of ' + total + ' topics passed <span class="muted" style="font-weight:400">· ' + esc(levelName) + '</span></div>' +
+        '<div class="bar" style="max-width:none"><div class="bar-fill" style="width:' + A.pct(passedCount, total) + '%"></div></div></div>' +
+        '<span class="tag tag-orange">Pass = 60% or more correct</span>' +
       '</div>' +
-      '<div class="grid grid-2">' +
-        topics.map(function (g, i) {
+      (topics.length ? '<div class="grid grid-2">' +
+        topics.map(function (g) {
           var s = A.state.grammar[g.id];
           var passed = s && s.total && s.correct / s.total >= 0.6;
           var badge = !s ? '<span class="tag tag-gray">Not tried yet</span>'
@@ -43,15 +47,15 @@
           return '<a class="topic-card" href="#/grammar/' + g.id + '">' +
             '<div class="topic-ico" style="background:' + g.color + '">' + g.icon + '</div>' +
             '<div style="flex:1;min-width:0">' +
-              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="tag">Topic ' + (i + 1) + '</span><span class="tag tag-yellow">' + esc(g.level) + '</span>' + (g.tag === "Very important" ? '<span class="tag tag-orange">⭐ ' + esc(g.tag) + '</span>' : "") + '</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="tag">Topic ' + (all.indexOf(g) + 1) + '</span><span class="tag tag-yellow">' + esc(g.level) + '</span>' + (g.tag === "Very important" ? '<span class="tag tag-orange">⭐ ' + esc(g.tag) + '</span>' : "") + '</div>' +
               '<h3>' + esc(g.title) + '</h3>' +
               '<p>' + esc(g.summary) + '</p>' +
               '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badge + '<span style="margin-left:auto;font-size:13px;font-weight:700;color:var(--primary)">Open →</span></div>' +
             '</div>' +
           '</a>';
         }).join("") +
-      '</div>' +
-      '<div class="tip-box"><strong>💡 How to study a topic:</strong> Read the rule, listen to every example and say it out loud, then answer the five questions. If you get one wrong, read the explanation — it tells you why.</div>';
+      '</div>' : '<div class="card empty-state"><h2>No grammar topics at this level yet</h2><p class="muted">Choose another level above, or switch to “All levels”.</p></div>') +
+      '<div class="tip-box"><strong>💡 How to study a topic:</strong> Read the rule, listen to every example and say it out loud, then answer the questions. If you get one wrong, read the explanation — it tells you why.</div>';
 
     el.innerHTML = html;
   }
@@ -110,7 +114,7 @@
 
     var scorePill = answeredCount
       ? '<span class="progress-pill">Score: ' + correctCount + ' / ' + exs.length + '</span>'
-      : '<span class="progress-pill">5 quick questions</span>';
+      : '<span class="progress-pill">' + exs.length + ' quick questions</span>';
 
     var resultHtml = "";
     if (allDone) {

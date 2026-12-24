@@ -130,7 +130,7 @@ window.BOOK = [
       { text: "Mimi opens one eye, drinks his milk, and goes back to sleep." }
     ],
     vocab: [
-      { w: "lost", m: "cannot be found" },
+      { w: "sleeping", m: "resting with your eyes closed" },
       { w: "grey", m: "the colour between black and white" },
       { w: "looks for", m: "tries to find" },
       { w: "behind", m: "at the back of something" },

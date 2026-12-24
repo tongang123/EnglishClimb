@@ -41,21 +41,26 @@
 
   /* ================= CATEGORIES ================= */
   function renderCategories(el) {
-    var cats = window.VOCAB || [];
-    var known = A.wordsKnown(), total = A.wordsTotal();
+    var allCats = window.VOCAB || [];
+    var lv = A.currentLevel();
+    var cats = A.vocabFor(lv);
+    var wc = A.vocabCount(cats);
+    var known = wc.known, total = wc.total;
+    var levelName = lv === "all" ? "All levels" : lv + " · " + ((window.LEVELS || []).filter(function (L) { return L.id === lv; })[0] || {}).name;
 
     var html =
       '<div class="page-head">' +
-        '<div class="eyebrow">Build your word power</div>' +
+        '<div class="eyebrow">Build your word power · A0 → C2</div>' +
         '<h1>Vocabulary</h1>' +
         '<p>Study the flashcards, then test yourself with a quick quiz. Tap a card to see what the word means. Press 🔊 to hear the pronunciation.</p>' +
       '</div>' +
+      A.levelBar() +
       '<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px">' +
-        '<div style="flex:1;min-width:200px"><div style="font-weight:700;margin-bottom:6px">' + known + ' of ' + total + ' words learned</div>' +
+        '<div style="flex:1;min-width:200px"><div style="font-weight:700;margin-bottom:6px">' + known + ' of ' + total + ' words learned <span class="muted" style="font-weight:400">· ' + esc(levelName) + '</span></div>' +
         '<div class="bar" style="max-width:none"><div class="bar-fill" style="width:' + A.pct(known, total) + '%"></div></div></div>' +
         '<span class="tag tag-green">🗂️ ' + cats.length + ' topics</span>' +
       '</div>' +
-      '<div class="cat-grid">' +
+      (cats.length ? '<div class="cat-grid">' +
         cats.map(function (cat) {
           var k = knownInCat(cat), best = A.state.quizBest[cat.id];
           return '<div class="cat-card">' +
@@ -63,6 +68,7 @@
               '<div class="cat-ico" style="background:' + cat.color + '">' + cat.icon + '</div>' +
               '<div style="flex:1;min-width:0"><strong>' + esc(cat.name) + '</strong>' +
               '<small>' + k + ' / ' + cat.words.length + ' words known' + (best ? " · quiz best " + best + "/" + cat.words.length : "") + '</small></div>' +
+              '<span class="tag tag-yellow" style="flex-shrink:0">' + esc(cat.level || "A1") + '</span>' +
             '</div>' +
             '<div class="mini-bar" style="color:' + cat.colorDark + '"><i style="width:' + A.pct(k, cat.words.length) + '%"></i></div>' +
             '<div class="cat-actions">' +
@@ -71,7 +77,7 @@
             '</div>' +
           '</div>';
         }).join("") +
-      '</div>' +
+      '</div>' : '<div class="card empty-state"><h2>No vocabulary topics at this level yet</h2><p class="muted">Choose another level above, or switch to “All levels”.</p></div>') +
       '<div class="tip-box"><strong>💡 How to use flashcards:</strong> Look at the word, try to remember the meaning, then tap the card to check. If you knew it, press <em>“I know it ✓”</em>. If not, press <em>“Again 🔁”</em> — it will come back in your next round.</div>';
 
     el.innerHTML = html;

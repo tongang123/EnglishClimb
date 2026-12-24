@@ -73,3 +73,6 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ]
   }
 ]);
+
+/* The first eight grammar topics belong to CEFR A1 */
+(window.GRAMMAR || []).forEach(function (g) { if (!g.level) g.level = "A1"; });

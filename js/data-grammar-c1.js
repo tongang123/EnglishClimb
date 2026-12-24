@@ -1,0 +1,66 @@
+/* Grammar — CEFR C1 (topics g18–g20) */
+window.GRAMMAR = (window.GRAMMAR || []).concat([
+  {
+    id: "g18", title: "Third & Mixed Conditionals", icon: "🔀", level: "C1", tag: "Conditionals", color: "#dff7ec",
+    summary: "Regret an unreal past, link a past cause to a present result, and use formal alternatives to ‘if’.",
+    rules: "<p><strong>Third Conditional:</strong> If + had + past participle, would have + past participle — an unreal past.</p><ul><li>If I <strong>had known</strong> about the traffic, I <strong>would have left</strong> earlier. (I didn’t know, so I didn’t leave)</li><li>If she <strong>hadn’t missed</strong> the bus, she <strong>would have arrived</strong> on time.</li><li><strong>Would</strong> you <strong>have gone</strong> if you <strong>had known</strong> the truth?</li><li>could have / might have: <em>If we had taken a map, we <strong>might not have got</strong> lost.</em></li></ul><p><strong>Mixed Conditionals</strong> — different times in one sentence:</p><ul><li>Past cause → present result: <em>If I <strong>had studied</strong> medicine, I <strong>would be</strong> a doctor now.</em> (If + past perfect, would + base)</li><li>Present state → past result: <em>If I <strong>weren’t</strong> so busy, I <strong>would have joined</strong> you yesterday.</em> (If + past simple, would have + past participle)</li></ul><p><strong>Alternatives to if:</strong></p><ul><li><strong>unless</strong> = if… not: <em>We won’t finish <strong>unless</strong> we start now.</em></li><li><strong>provided / providing (that)</strong> = only if: <em>You can borrow it <strong>provided that</strong> you return it by Friday.</em></li><li><strong>as long as</strong> = on condition that · <strong>in case</strong> = because it might happen · <strong>otherwise</strong> = or else</li><li><strong>but for</strong> = if it hadn’t been for: <em><strong>But for</strong> your help, I would have failed.</em></li></ul><p><strong>Formal inversion (drop ‘if’):</strong></p><ul><li><strong>Had I known</strong>, I would have acted differently.</li><li><strong>Had it not been for</strong> the rain, we would have arrived early.</li><li><strong>Were I to</strong> accept the offer, I would have to move.</li><li><strong>Should you need</strong> anything, call me.</li></ul><p><strong>Regret:</strong> <em>I should have checked.</em> · <em>If only I had taken your advice.</em> · <em>I’d rather have stayed at home.</em></p>",
+    examples: [
+      { en: "If I had known you were coming, I would have baked a cake.", note: "Third Conditional" },
+      { en: "If she hadn’t missed the bus, she would have arrived on time.", note: "negative Third Conditional" },
+      { en: "If I had studied medicine, I would be a doctor now.", note: "mixed: past cause → present result" },
+      { en: "If I weren’t so busy, I would have joined you yesterday.", note: "mixed: present state → past result" },
+      { en: "Had I known the truth, I would have told you.", note: "formal inversion" },
+      { en: "But for her support, I would have given up.", note: "but for = if it hadn’t been for" }
+    ],
+    exercises: [
+      { q: "If I ___ about the traffic, I would have left earlier.", hint: "Third Conditional if-clause.", options: ["knew", "had known", "would know"], answer: 1, why: "Unreal past: If + had + past participle." },
+      { q: "If she had studied harder, she ___ the exam.", hint: "Third Conditional result.", options: ["would pass", "would have passed", "passed"], answer: 1, why: "would have + past participle for an unreal past result." },
+      { q: "If I had taken your advice, I ___ in this situation now.", hint: "Past cause → present result.", options: ["wouldn’t be", "wouldn’t have been", "won’t be"], answer: 0, why: "Mixed conditional: past cause with a present result → would + base verb." },
+      { q: "___ I known you were in town, I would have called.", hint: "Formal version of ‘If I had known’.", options: ["Have", "Had", "Did"], answer: 1, why: "Inverted third conditional: Had I known…" },
+      { q: "We’ll miss the train ___ we leave right now.", hint: "if… not.", options: ["unless", "if", "in case"], answer: 0, why: "unless = if… not: if we don’t leave right now, we’ll miss it." },
+      { q: "Take an umbrella ___ it rains later.", hint: "Precaution — because it might happen.", options: ["unless", "in case", "provided that"], answer: 1, why: "in case = because it might happen." }
+    ]
+  },
+  {
+    id: "g19", title: "Inversion for Emphasis", icon: "🔄", level: "C1", tag: "Style & Emphasis", color: "#e7e7ff",
+    summary: "Never have I seen such clarity! Front a negative adverbial and swap subject and auxiliary.",
+    rules: "<p>When a negative or limiting expression starts the sentence, the subject and auxiliary invert (like a question):</p><ul><li><strong>Never have I</strong> seen such a breathtaking view.</li><li><strong>Rarely does</strong> she complain.</li><li><strong>Seldom do we</strong> get the chance to meet in person.</li><li><strong>Hardly had</strong> we sat down <strong>when</strong> the phone rang.</li><li><strong>No sooner had</strong> she left <strong>than</strong> it started to rain.</li><li><strong>Not only did</strong> he apologise, <strong>but</strong> he <strong>also</strong> paid for the damage.</li><li><strong>Little did</strong> we know what was coming.</li><li><strong>Under no circumstances should</strong> you share your password.</li><li><strong>On no account must</strong> the door be left unlocked.</li><li><strong>Not until</strong> the film ended <strong>did I</strong> realise the truth.</li><li><strong>Only when</strong> you lose something <strong>do you</strong> understand its value.</li><li><strong>Only by</strong> working together <strong>can we</strong> solve this.</li><li><strong>No longer do</strong> we need to wait in queues.</li></ul><p><strong>Other inversions:</strong></p><ul><li><strong>So + adjective + that…</strong>: <em><strong>So beautiful was</strong> the scenery that nobody spoke.</em></li><li><strong>Such + be + noun + that…</strong>: <em><strong>Such was</strong> the demand that tickets sold out in minutes.</em></li><li><strong>Formal conditionals</strong>: <strong>Had I known…</strong> · <strong>Were I to…</strong> · <strong>Should you need…</strong></li><li><strong>Place / direction (literary)</strong>: <em><strong>Here comes</strong> the bus. · <strong>On the hill stood</strong> an old castle.</em> Only with full nouns, NOT pronouns.</li></ul><p>⚠️ <em>Hardly… when</em> · <em>No sooner… than</em> (not “that”). And in <em>Not only… but also</em>, only the first clause inverts.</p>",
+    examples: [
+      { en: "Never have I heard such a ridiculous excuse.", note: "emphatic, dramatic" },
+      { en: "Hardly had she opened the letter when the lights went out.", note: "hardly + past perfect + when" },
+      { en: "No sooner had we left than it began to snow.", note: "no sooner + past perfect + than" },
+      { en: "Not only does exercise improve mood, but it also strengthens memory.", note: "Not only… but also…" },
+      { en: "So rapid was the change that many felt lost.", note: "So + adjective fronted" },
+      { en: "Under no circumstances should the results be ignored.", note: "formal rule / warning" }
+    ],
+    exercises: [
+      { q: "Never ___ I seen such a beautiful sunset.", hint: "Present perfect with ‘I’.", options: ["have", "has", "did"], answer: 0, why: "Never + auxiliary + subject: Never have I seen…" },
+      { q: "Hardly ___ we sat down when the phone rang.", hint: "Past perfect, subject ‘we’.", options: ["have", "had", "did"], answer: 1, why: "Hardly had we sat down when… (past perfect inversion)." },
+      { q: "No sooner had she left ___ it started to rain.", hint: "Which word follows ‘no sooner…’?", options: ["when", "than", "that"], answer: 1, why: "No sooner… than (compare: Hardly… when)." },
+      { q: "Not only ___ he apologise, but he also paid for the damage.", hint: "Past simple inversion, subject ‘he’.", options: ["did", "does", "had"], answer: 0, why: "Not only did he apologise, but…" },
+      { q: "Only when you lose something ___ its value.", hint: "Present simple, subject ‘you’.", options: ["you understand", "do you understand", "you do understand"], answer: 1, why: "After ‘Only when…’ the main clause inverts: do you understand." },
+      { q: "Under no circumstances ___ the door be left unlocked.", hint: "Formal obligation, modal.", options: ["must", "does", "has"], answer: 0, why: "Under no circumstances must the door be left unlocked." }
+    ]
+  },
+  {
+    id: "g20", title: "Nominalisation, Hedging & Formal Connectors", icon: "🎓", level: "C1", tag: "Academic Style", color: "#fff0e8",
+    summary: "Turn verbs into nouns, soften claims and link ideas like an academic writer.",
+    rules: "<p><strong>Nominalisation</strong> — turn verbs and adjectives into nouns for a denser, more impersonal style:</p><ul><li>grow → <strong>growth</strong> · fail → <strong>failure</strong> · decide → <strong>decision</strong> · analyse → <strong>analysis</strong> · arrive → <strong>arrival</strong> · lose → <strong>loss</strong> · consume → <strong>consumption</strong> · expose → <strong>exposure</strong> · likely → <strong>likelihood</strong> · aware → <strong>awareness</strong> · able → <strong>ability</strong> · responsible → <strong>responsibility</strong> · necessary → <strong>necessity</strong></li><li><em>“Because the economy grew quickly, prices rose.”</em> → <em>“<strong>Rapid economic growth</strong> led to <strong>a rise in prices</strong>.”</em></li></ul><p><strong>Hedging</strong> — make claims careful and defensible:</p><ul><li>Modals: may, might, could, would — <em>Regular exercise <strong>may</strong> reduce stress.</em></li><li>Verbs: seem, appear, tend to, suggest, indicate — <em>Students <strong>tend to</strong> underestimate the time needed.</em></li><li>Adverbs: generally, typically, largely, arguably, apparently, in most cases, to some extent</li><li>Impersonal openers: <em>It is likely that… · It seems that… · It could be argued that… · There is evidence to suggest that… · According to recent research, …</em></li><li>Quantity softeners: a number of, many, a significant proportion of — instead of everyone / all / always / never</li></ul><p><strong>Academic connectors:</strong></p><ul><li>Adding: furthermore, moreover, in addition, what is more</li><li>Contrasting: nevertheless, nonetheless, whereas, while, by contrast, notwithstanding, albeit</li><li>Cause & result: consequently, as a result, owing to, due to, hence, thus, thereby + -ing</li><li>Condition & purpose: provided that, in order to, so as to, with a view to + -ing</li><li>Reference: in terms of, with regard to, in light of, as regards</li><li>Examples: for instance, to illustrate, a case in point is, namely</li><li>Conclusion: overall, on balance, all things considered, to sum up</li></ul>",
+    examples: [
+      { en: "Rapid economic growth led to a rise in prices.", note: "nominalisation of ‘the economy grew quickly’" },
+      { en: "Regular exercise may reduce stress.", note: "hedging with a modal" },
+      { en: "Students tend to underestimate the time needed.", note: "hedging with tend to" },
+      { en: "The data appear to support the theory.", note: "hedging with appear to" },
+      { en: "The results were inconclusive; nevertheless, the study offers useful insights.", note: "formal contrast" },
+      { en: "The government invested heavily, thereby creating thousands of jobs.", note: "thereby + -ing" }
+    ],
+    exercises: [
+      { q: "Choose the most academic version: “Kids get better at reading when they practise a lot.”", hint: "Nominalise ‘get better’ and ‘practise a lot’.", options: ["Children improve in reading with much practice.", "Regular practice leads to improvement in children’s reading.", "Kids read better if they practise a lot."], answer: 1, why: "Nominalisation (practice, improvement) + precise academic wording." },
+      { q: "Choose the best hedge: “___ exercise may reduce stress.”", hint: "Make the claim careful.", options: ["Everyone knows", "It is absolutely certain that", "There is some evidence that"], answer: 2, why: "‘There is some evidence that…’ hedges the claim without overgeneralising." },
+      { q: "The data ___ to support the hypothesis.", hint: "Hedging verb, plural subject.", options: ["appear", "appears", "is appearing"], answer: 0, why: "‘data’ is plural in academic writing: appear to support." },
+      { q: "The study was small; ___, its findings are worth noting.", hint: "Formal contrast — comma follows.", options: ["but", "nevertheless", "so"], answer: 1, why: "nevertheless = however (formal contrast connector)." },
+      { q: "The company cut costs, ___ increasing its profits.", hint: "‘thereby’ + ?", options: ["thereby", "because", "although"], answer: 0, why: "thereby + -ing expresses result: thereby increasing." },
+      { q: "Which sentence avoids overgeneralisation?", hint: "Avoid all / always / everyone.", options: ["All students hate exams.", "Many students find exams stressful.", "Every student always fails."], answer: 1, why: "‘Many students…’ is a hedged, defensible claim." }
+    ]
+  }
+]);
