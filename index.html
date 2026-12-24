@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English from Zero — Learn English Step by Step</title>
+  <meta name="description" content="A free, friendly English course for complete beginners: easy lessons, vocabulary, grammar and a reading book.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo">E</span>
+        <div>
+          <strong>English from Zero</strong>
+          <small>Level 0 → A1 → A2</small>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <a href="#/home" data-route="home"><span class="nav-ico">🏠</span> Home</a>
+        <a href="#/lessons" data-route="lessons"><span class="nav-ico">🌱</span> Easy Lessons</a>
+        <a href="#/vocab" data-route="vocab"><span class="nav-ico">🗂️</span> Vocabulary</a>
+        <a href="#/grammar" data-route="grammar"><span class="nav-ico">🧩</span> Grammar</a>
+        <a href="#/book" data-route="book"><span class="nav-ico">📖</span> Book</a>
+      </nav>
+
+      <div class="daily-box" id="dailyBox">
+        <p class="daily-title">Word of the day</p>
+        <p class="daily-word" id="dailyWord">—</p>
+        <p class="daily-tr" id="dailyTr"></p>
+        <button class="btn btn-ghost btn-sm" id="dailySpeak" type="button">🔊 Listen</button>
+      </div>
+
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">✕</button>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+        <div class="topbar-progress">
+          <span class="muted">Your progress</span>
+          <div class="bar"><div class="bar-fill" id="topBarFill"></div></div>
+          <strong id="topBarPct">0%</strong>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="resetBtn" type="button" title="Clear saved progress">↺ Reset</button>
+      </header>
+
+      <main id="app" class="view" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/data-lessons.js"></script>
+  <script src="js/data-lessons2.js"></script>
+  <script src="js/data-vocab.js"></script>
+  <script src="js/data-grammar.js"></script>
+  <script src="js/data-grammar2.js"></script>
+  <script src="js/data-book.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/views-home.js"></script>
+  <script src="js/views-vocab.js"></script>
+  <script src="js/views-grammar.js"></script>
+  <script src="js/views-book.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+/* Views: Grammar */
+(function () {
+  "use strict";
+  var A = window.App, V = A.Views, esc = A.esc;
+  var attempts = {}; // topicId -> { answers: { exIndex: pickedOption } }
+
+  window.addEventListener("efz:reset", function () { attempts = {}; });
+
+  function findTopic(id) {
+    var list = window.GRAMMAR || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  V.grammar = function (el, topicId) {
+    if (topicId) { renderTopic(el, topicId); return; }
+    renderList(el);
+  };
+
+  /* ================= LIST ================= */
+  function renderList(el) {
+    var topics = window.GRAMMAR || [];
+    var done = A.grammarDone(), total = topics.length;
+
+    var html =
+      '<div class="page-head">' +
+        '<div class="eyebrow">The rules, made simple</div>' +
+        '<h1>Grammar</h1>' +
+        '<p>Each topic explains one rule in plain English, shows you examples you can listen to, and ends with five quick questions to check your understanding.</p>' +
+      '</div>' +
+      '<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px">' +
+        '<div style="flex:1;min-width:200px"><div style="font-weight:700;margin-bottom:6px">' + done + ' of ' + total + ' topics passed</div>' +
+        '<div class="bar" style="max-width:none"><div class="bar-fill" style="width:' + A.pct(done, total) + '%"></div></div></div>' +
+        '<span class="tag tag-orange">Pass = 3 or more correct out of 5</span>' +
+      '</div>' +
+      '<div class="grid grid-2">' +
+        topics.map(function (g, i) {
+          var s = A.state.grammar[g.id];
+          var passed = s && s.total && s.correct / s.total >= 0.6;
+          var badge = !s ? '<span class="tag tag-gray">Not tried yet</span>'
+            : passed ? '<span class="tag tag-green">✓ Passed · ' + s.correct + '/' + s.total + '</span>'
+            : '<span class="tag tag-orange">Best ' + s.correct + '/' + s.total + ' · try again</span>';
+          return '<a class="topic-card" href="#/grammar/' + g.id + '">' +
+            '<div class="topic-ico" style="background:' + g.color + '">' + g.icon + '</div>' +
+            '<div style="flex:1;min-width:0">' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="tag">Topic ' + (i + 1) + '</span><span class="tag tag-yellow">' + esc(g.level) + '</span>' + (g.tag === "Very important" ? '<span class="tag tag-orange">⭐ ' + esc(g.tag) + '</span>' : "") + '</div>' +
+              '<h3>' + esc(g.title) + '</h3>' +
+              '<p>' + esc(g.summary) + '</p>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badge + '<span style="margin-left:auto;font-size:13px;font-weight:700;color:var(--primary)">Open →</span></div>' +
+            '</div>' +
+          '</a>';
+        }).join("") +
+      '</div>' +
+      '<div class="tip-box"><strong>💡 How to study a topic:</strong> Read the rule, listen to every example and say it out loud, then answer the five questions. If you get one wrong, read the explanation — it tells you why.</div>';
+
+    el.innerHTML = html;
+  }
+
+  /* ================= DETAIL ================= */
+  function renderTopic(el, id) {
+    var g = findTopic(id);
+    if (!g) {
+      el.innerHTML = '<a class="back-link" href="#/grammar">← All topics</a><div class="card"><h2>Topic not found</h2><a class="btn" href="#/grammar">Back to grammar</a></div>';
+      return;
+    }
+    var att = attempts[g.id];
+    if (!att) att = attempts[g.id] = { answers: {} };
+
+    var exs = g.exercises || [];
+    var answeredCount = 0, correctCount = 0;
+    exs.forEach(function (ex, i) {
+      if (att.answers.hasOwnProperty(i)) {
+        answeredCount++;
+        if (att.answers[i] === ex.answer) correctCount++;
+      }
+    });
+    var allDone = answeredCount === exs.length;
+
+    /* Save best score once everything is answered */
+    if (allDone) {
+      var prev = A.state.grammar[g.id];
+      if (!prev || correctCount > prev.correct) {
+        A.state.grammar[g.id] = { correct: correctCount, total: exs.length };
+        A.save();
+      }
+    }
+
+    var exHtml = exs.map(function (ex, i) {
+      var picked = att.answers[i];
+      var has = picked !== undefined;
+      var opts = ex.options.map(function (opt, oi) {
+        var cls = "ex-opt";
+        if (has) {
+          if (oi === ex.answer) cls += " correct";
+          else if (oi === picked) cls += " wrong";
+        }
+        return '<button class="' + cls + '" type="button" data-ex="' + i + '" data-opt="' + oi + '"' + (has ? " disabled" : "") + '>' + esc(opt) + '</button>';
+      }).join("");
+      var fb = "";
+      if (has) {
+        var ok = picked === ex.answer;
+        fb = '<div class="ex-feedback show ' + (ok ? "ok" : "no") + '">' + (ok ? "✓ Correct! " : "✗ Not quite. Correct answer: “" + esc(ex.options[ex.answer]) + "”. ") + esc(ex.why || "") + '</div>';
+      }
+      return '<div class="exercise">' +
+        '<div class="eq">' + (i + 1) + '. ' + esc(ex.q) + (ex.hint ? '<small>' + esc(ex.hint) + '</small>' : "") + '</div>' +
+        '<div class="ex-opts">' + opts + '</div>' +
+        fb +
+      '</div>';
+    }).join("");
+
+    var scorePill = answeredCount
+      ? '<span class="progress-pill">Score: ' + correctCount + ' / ' + exs.length + '</span>'
+      : '<span class="progress-pill">5 quick questions</span>';
+
+    var resultHtml = "";
+    if (allDone) {
+      var passed = correctCount / exs.length >= 0.6;
+      var msg = passed
+        ? (correctCount === exs.length ? "Perfect! You mastered “" + g.title + "”. 🏆" : "Well done! You passed this topic. 🌟")
+        : "Almost there! Read the rule again, then press “Try again”.";
+      resultHtml =
+        '<div class="grammar-score">' +
+          '<div><strong>' + (passed ? "✓ Topic passed" : "Keep practising") + '</strong><br><span class="muted" style="font-size:14px">' + esc(msg) + '</span></div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+            '<button class="btn btn-ghost" id="retryEx" type="button">Try again 🔁</button>' +
+            '<a class="btn" href="#/grammar">All topics →</a>' +
+          '</div>' +
+        '</div>';
+    }
+
+    el.innerHTML =
+      '<div class="lesson-view">' +
+        '<a class="back-link" href="#/grammar">← All grammar topics</a>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' +
+          '<span class="tag tag-yellow">' + esc(g.level) + '</span>' +
+          '<span class="tag">' + esc(g.icon) + ' Grammar</span>' +
+          (g.tag === "Very important" ? '<span class="tag tag-orange">⭐ ' + esc(g.tag) + '</span>' : "") +
+        '</div>' +
+        '<h1>' + g.icon + ' ' + esc(g.title) + '</h1>' +
+        '<p class="lesson-intro">' + esc(g.summary) + '</p>' +
+
+        '<div class="block"><h2>📘 The rule</h2>' + g.rules + '</div>' +
+        '<div class="block"><h2>🗨️ Examples — listen and repeat</h2>' + A.renderExamples(g.examples, "example") + '</div>' +
+        '<div class="block" style="background:transparent;border:none;box-shadow:none;padding:0;margin-top:24px">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">' +
+            '<h2 style="margin:0;font-size:21px">✍️ Practice</h2>' + scorePill +
+          '</div>' +
+          exHtml +
+          resultHtml +
+        '</div>' +
+      '</div>';
+
+    var btns = el.querySelectorAll(".ex-opt");
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].addEventListener("click", function () {
+        var ei = Number(this.getAttribute("data-ex"));
+        var oi = Number(this.getAttribute("data-opt"));
+        if (att.answers.hasOwnProperty(ei)) return;
+        att.answers[ei] = oi;
+        renderTopic(el, g.id);
+      });
+    }
+    var retry = document.getElementById("retryEx");
+    if (retry) retry.addEventListener("click", function () {
+      delete attempts[g.id];
+      renderTopic(el, g.id);
+    });
+  }
+})();

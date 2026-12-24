@@ -1,0 +1,9 @@
+# dependencies / tooling
+node_modules/
+.vercel
+.render
+
+# logs & OS files
+*.log
+.DS_Store
+Thumbs.db
